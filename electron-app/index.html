@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self';"
+    />
+    <title>Meridian Clock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-phase="night">
+    <div id="app-shell" class="app-shell">
+      <div class="ambient-layer" aria-hidden="true">
+        <div class="ambient-orb orb-primary"></div>
+        <div class="ambient-orb orb-secondary"></div>
+      </div>
+
+      <header class="titlebar">
+        <div class="brand-area">
+          <span class="brand-name">Meridian</span>
+          <span class="phase-meta" id="phase-label">Night · Ambient</span>
+        </div>
+
+        <div class="window-controls">
+          <button id="btn-format" class="ctrl-btn" type="button" title="Toggle 12h / 24h">
+            24H
+          </button>
+          <button id="btn-pin" class="ctrl-btn" type="button" title="Always on Top">
+            Pin
+          </button>
+          <button id="btn-widget" class="ctrl-btn ctrl-primary" type="button" title="Toggle Glass Widget Mode">
+            Widget
+          </button>
+          <button id="btn-min" class="ctrl-icon" type="button" aria-label="Minimize">−</button>
+          <button id="btn-close" class="ctrl-icon" type="button" aria-label="Close">×</button>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <section class="clock-stage" aria-label="Orbital Digital Clock">
+          <div class="orbital-wrapper">
+            <svg class="orbital-svg" viewBox="0 0 320 320" aria-hidden="true">
+              <circle class="ring-track" cx="160" cy="160" r="144" />
+              <circle class="ring-progress ring-day" id="ring-day" cx="160" cy="160" r="144" />
+
+              <circle class="ring-track" cx="160" cy="160" r="122" />
+              <circle class="ring-progress ring-hour" id="ring-hour" cx="160" cy="160" r="122" />
+
+              <circle class="ring-track" cx="160" cy="160" r="100" />
+              <circle class="ring-progress ring-minute" id="ring-minute" cx="160" cy="160" r="100" />
+            </svg>
+
+            <div class="digital-core">
+              <div class="time-row">
+                <span id="clock-hm" class="clock-hm">00:00</span>
+                <span id="clock-sec" class="clock-sec">00</span>
+              </div>
+              <div id="clock-date" class="clock-date">Friday · Dec 11</div>
+            </div>
+          </div>
+
+          <div class="ring-metrics">
+            <div class="metric-item">
+              <span class="metric-label">Day</span>
+              <span class="metric-value" id="pct-day">0.0%</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-label">Hour</span>
+              <span class="metric-value" id="pct-hour">0.0%</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-label">Minute</span>
+              <span class="metric-value" id="pct-minute">0.0%</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <section class="focus-panel" aria-label="Pomodoro Focus Timer">
+            <div class="panel-header">
+              <h2 class="panel-title">Focus Timer</h2>
+              <span class="session-count" id="session-count">0 sessions</span>
+            </div>
+
+            <div class="mode-tabs" role="tablist">
+              <button class="mode-tab active" data-mode="focus" type="button">Focus 25m</button>
+              <button class="mode-tab" data-mode="short" type="button">Short 5m</button>
+              <button class="mode-tab" data-mode="long" type="button">Long 15m</button>
+            </div>
+
+            <div class="pomo-display" id="pomo-display">25:00</div>
+
+            <div class="pomo-actions">
+              <button id="pomo-toggle" class="btn-solid" type="button">Start</button>
+              <button id="pomo-reset" class="btn-ghost" type="button">Reset</button>
+            </div>
+          </section>
+
+          <section class="zones-panel" aria-label="World Clocks">
+            <div class="panel-header">
+              <h2 class="panel-title">World Clocks</h2>
+              <button id="btn-edit-zones" class="link-btn" type="button">Customize</button>
+            </div>
+            <div id="zones-list" class="zones-list"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <dialog id="zones-dialog" class="zones-dialog">
+      <form method="dialog" class="dialog-card">
+        <div class="panel-header">
+          <h3 class="panel-title">Select up to 3 Timezones</h3>
+          <button class="link-btn" value="close">Done</button>
+        </div>
+        <div id="zones-picker" class="zones-picker"></div>
+      </form>
+    </dialog>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

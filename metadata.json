@@ -1,0 +1,6 @@
+{
+  "name": "Meridian — Orbital Desktop Clock & Focus Timer",
+  "description": "Minimalist orbital clock, time-of-day ambient Pomodoro timer, multi-timezone glance, and glassmorphic desktop widget built for Electron.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
